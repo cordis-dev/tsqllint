@@ -520,7 +520,7 @@ namespace TSQLLint.Tests.UnitTests.ConfigFile
         }
 
         [Test]
-        public void ConfigReaderSetupPlugins()
+        public void ConfigReaderIgnoresPlugins()
         {
             // arrange
             var configFilePath = TestHelper.GetTestFilePath(@"c:\users\someone\.tsqllintrc");
@@ -563,15 +563,9 @@ namespace TSQLLint.Tests.UnitTests.ConfigFile
            Assert.AreEqual(RuleViolationSeverity.Warning, configReader.GetRuleSeverity("statement-semicolon-termination"));
            Assert.IsTrue(configReader.IsConfigLoaded);
 
-           Assert.AreEqual(true, plugins.ContainsKey("my-first-plugin"));
-           Assert.AreEqual(true, plugins.ContainsKey("my-second-plugin"));
-
-           Assert.AreEqual(TestHelper.GetTestFilePath("c:/users/someone/my-plugins/my-first-plugin.dll"), plugins["my-first-plugin"]);
-           Assert.AreEqual(TestHelper.GetTestFilePath("c:/users/someone/my-plugins/my-second-plugin.dll"), plugins["my-second-plugin"]);
-
-           reporter.Received().Report("Found the following plugins:");
-           reporter.Received().Report($@"Plugin Name 'my-first-plugin' loaded from path '{plugOnePath}'");
-           reporter.Received().Report($@"Plugin Name 'my-second-plugin' loaded from path '{plugTwoPath}'");
+           Assert.IsEmpty(plugins);
+           reporter.Received().Report("Did not find any plugins");
+           reporter.DidNotReceive().Report("Found the following plugins:");
         }
     }
 }

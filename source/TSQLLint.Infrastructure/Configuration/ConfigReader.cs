@@ -123,27 +123,12 @@ namespace TSQLLint.Infrastructure.Configuration
             if (ParsingUtility.TryParseJson(jsonConfigString, out var token))
             {
                 SetupRules(token);
-                SetupPlugins(token);
                 SetupParser(token);
                 IsConfigLoaded = true;
             }
             else
             {
                 reporter.Report("Config file is not valid Json.");
-            }
-        }
-
-        private void SetupPlugins(JToken jsonObject)
-        {
-            var plugins = jsonObject.SelectTokens("..plugins").ToList();
-
-            foreach (var plugin in plugins)
-            {
-                foreach (var jToken in plugin.Children())
-                {
-                    var prop = (JProperty)jToken;
-                    pluginPaths.Add(prop.Name, prop.Value.ToString());
-                }
             }
         }
 

@@ -119,7 +119,7 @@ namespace TSQLLint.Tests.FunctionalTests
         [TestCase(@"TestFiles/with-tabs.sql", "prefer-tabs : Should use spaces rather than tabs", 0)]
         [TestCase(@"TestFiles/with-spaces.sql", "Loaded plugin: 'TSQLLint.Tests.UnitTests.PluginHandler.TestPlugin'", 0)]
         [TestCase(@"TestFiles/with-comment.sql", "no-comments : Should not have comments", 0)]
-        public void LoadPluginTest(string testFile, string expectedMessage, int expectedExitCode)
+        public void PluginsInConfigAreNotLoaded(string testFile, string expectedMessage, int expectedExitCode)
         {
             var pluginLoaded = false;
 
@@ -151,7 +151,7 @@ namespace TSQLLint.Tests.FunctionalTests
             var process = ConsoleAppTestHelper.GetProcess($"-c {updatedConfigFilePath} -l {testPath}", OutputHandler, ErrorHandler, ExitHandler);
             ConsoleAppTestHelper.RunApplication(process);
 
-            Assert.IsTrue(pluginLoaded);
+            Assert.IsFalse(pluginLoaded);
 
             // remove updated plugin config file
             File.Delete(updatedConfigFilePath);
