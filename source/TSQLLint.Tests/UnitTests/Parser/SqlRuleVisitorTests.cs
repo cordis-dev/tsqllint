@@ -51,6 +51,30 @@ namespace TSQLLint.Tests.UnitTests.Parser
         }
 
         [Test]
+        public void VisitRules_SqlCmdVariable_DoesNotReadEnvironment()
+        {
+            const string variable = "TSQLLINT_TEST_SECRET";
+            Environment.SetEnvironmentVariable(variable, "leaked secret");
+            try
+            {
+                var reporter = Substitute.For<IReporter>();
+                var ruleVisitorBuilder = Substitute.For<IRuleVisitorBuilder>();
+                ruleVisitorBuilder.BuildVisitors(Arg.Any<string>(), Arg.Any<IEnumerable<IRuleException>>()).Returns(new List<TSqlFragmentVisitor>());
+                var sqlStream = ParsingUtility.GenerateStreamFromString($"GO GO $({variable})");
+
+                new SqlRuleVisitor(ruleVisitorBuilder, new FragmentBuilder(120), reporter).VisitRules(Path, new List<IRuleException>(), sqlStream);
+
+                var messages = reporter.ReceivedCalls().SelectMany(call => call.GetArguments()).OfType<IRuleViolation>().Select(violation => violation.Text).ToList();
+                Assert.IsNotEmpty(messages);
+                Assert.That(messages, Has.None.Contains("leaked").And.None.Contains("secret"));
+            }
+            finally
+            {
+                Environment.SetEnvironmentVariable(variable, null);
+            }
+        }
+
+        [Test]
         public void VisitRules_ValidSql_ShouldVisitRules()
         {
             // arrange

@@ -20,19 +20,13 @@ namespace TSQLLint.Infrastructure.Parser
 
         private readonly IReporter reporter;
 
-        private readonly ISqlStreamReaderBuilder sqlStreamReaderBuilder;
-
         private readonly OverrideFinder overrideFinder = new OverrideFinder();
 
         public SqlRuleVisitor(IRuleVisitorBuilder ruleVisitorBuilder, IFragmentBuilder fragmentBuilder, IReporter reporter)
-            : this(ruleVisitorBuilder, fragmentBuilder, reporter, new SqlStreamReaderBuilder()) { }
-
-        public SqlRuleVisitor(IRuleVisitorBuilder ruleVisitorBuilder, IFragmentBuilder fragmentBuilder, IReporter reporter, ISqlStreamReaderBuilder sqlStreamReaderBuilder)
         {
             this.fragmentBuilder = fragmentBuilder;
             this.reporter = reporter;
             this.ruleVisitorBuilder = ruleVisitorBuilder;
-            this.sqlStreamReaderBuilder = sqlStreamReaderBuilder;
         }
 
         public void VisitRules(string sqlPath, IEnumerable<IRuleException> ignoredRules, Stream sqlFileStream)
@@ -95,9 +89,11 @@ namespace TSQLLint.Infrastructure.Parser
             }.Any(x => visitor.GetType().ToString().Contains(x));
         }
 
-        private StreamReader GetSqlTextReader(Stream sqlFileStream)
+        private static StreamReader GetSqlTextReader(Stream sqlFileStream)
         {
-            return sqlStreamReaderBuilder.CreateReader(sqlFileStream);
+            var sqlText = new StreamReader(sqlFileStream);
+            sqlFileStream.Seek(0, SeekOrigin.Begin);
+            return sqlText;
         }
 
         private void HandleParserErrors(string sqlPath, IEnumerable<ParseError> errors, IEnumerable<IRuleException> ignoredRules)
