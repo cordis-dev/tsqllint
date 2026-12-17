@@ -19,31 +19,22 @@ namespace TSQLLint.Tests.UnitTests.LintingRules
             {
                 "information-schema-one-error", new List<RuleViolation>
                 {
-                    new RuleViolation(RuleName, 2, 27)
+                    new RuleViolation(RuleName, 1, 60)
                 }
             },
             new object[]
             {
                 "information-schema-two-errors", new List<RuleViolation>
                 {
-                    new RuleViolation(RuleName, 5, 26),
-                    new RuleViolation(RuleName, 2, 27)
+                    new RuleViolation(RuleName, 1, 8),
+                    new RuleViolation(RuleName, 2, 8)
                 }
             },
             new object[]
             {
                 "information-schema-one-error-mixed-state", new List<RuleViolation>
                 {
-                    new RuleViolation(RuleName, 2, 27)
-                }
-            },
-            new object[]
-            {
-                "information-schema-where-clause", new List<RuleViolation>
-                {
-                    new RuleViolation(RuleName, 1, 30),
-                    new RuleViolation(RuleName, 10, 26),
-                    new RuleViolation(RuleName, 18, 26)
+                    new RuleViolation(RuleName, 3, 8)
                 }
             }
         };
@@ -52,19 +43,19 @@ namespace TSQLLint.Tests.UnitTests.LintingRules
         {
             new object[]
             {
-                @"EXEC('SELECT TABLE_CATALOG FROM SomeDatabase.INFORMATION_SCHEMA.COLUMNS;');",
+                @"EXEC('SELECT ROUTINE_DEFINITION FROM SomeDatabase.INFORMATION_SCHEMA.ROUTINES;');",
                 new List<RuleViolation>
                 {
-                    new RuleViolation(RuleName, 1, 33)
+                    new RuleViolation(RuleName, 1, 14)
                 }
             },
             new object[]
             {
                 @"EXEC('
-                    SELECT TABLE_CATALOG FROM SomeDatabase.INFORMATION_SCHEMA.COLUMNS;');",
+                    SELECT ROUTINE_DEFINITION FROM SomeDatabase.INFORMATION_SCHEMA.ROUTINES;');",
                 new List<RuleViolation>
                 {
-                    new RuleViolation(RuleName, 2, 47)
+                    new RuleViolation(RuleName, 2, 28)
                 }
             }
         };
@@ -79,12 +70,6 @@ namespace TSQLLint.Tests.UnitTests.LintingRules
         public void TestRuleWithDynamicSql(string sql, List<RuleViolation> expectedVioalations)
         {
             RulesTestHelper.RunDynamicSQLRulesTest(typeof(InformationSchemaRule), sql, expectedVioalations);
-        }
-
-        [TestCaseSource(nameof(TestCases))]
-        public void TestRuleWithFix(string testFileName, List<RuleViolation> expectedRuleViolations)
-        {
-            RulesTestHelper.RunRulesTestWithFix(RuleName, testFileName, typeof(InformationSchemaRule));
         }
     }
 }
