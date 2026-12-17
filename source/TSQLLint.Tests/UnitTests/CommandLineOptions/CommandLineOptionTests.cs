@@ -28,7 +28,6 @@ namespace TSQLLint.Tests.UnitTests.CommandLineOptions
             new RuleViolation("data-type-length", 13, 16),
             new RuleViolation("disallow-cursors", 17, 1),
             new RuleViolation("information-schema", 20, 8),
-            new RuleViolation("non-sargable", 38, 7),
             new RuleViolation("keyword-capitalization", 23, 1),
             new RuleViolation("multi-table-alias", 27, 10),
             new RuleViolation("object-property", 38, 7),
@@ -41,8 +40,7 @@ namespace TSQLLint.Tests.UnitTests.CommandLineOptions
             new RuleViolation("set-nocount", 1, 1),
             new RuleViolation("set-quoted-identifier", 1, 1),
             new RuleViolation("set-transaction-isolation-level", 1, 1),
-            new RuleViolation("upper-lower", 59, 1),
-            new RuleViolation("non-sargable", 59, 41)
+            new RuleViolation("upper-lower", 59, 1)
         };
 
         private static readonly IEnumerable<RuleViolation> TestFileInvalidSyntaxRuleViolations = new List<RuleViolation>

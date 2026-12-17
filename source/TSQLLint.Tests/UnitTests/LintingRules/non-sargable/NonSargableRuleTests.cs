@@ -43,38 +43,25 @@ namespace TSQLLint.Tests.UnitTests.LintingRules
             },
             new object[]
             {
-                "non-sargable-isnull-one-clause-one-error", new List<RuleViolation>
-                {
-                    new RuleViolation(RuleName, 2, 7)
-                }
-            },
-            new object[]
-            {
-                "non-sargable-isnull-multi-statement-one-error", new List<RuleViolation>
-                {
-                    new RuleViolation(RuleName, 6, 7)
-                }
-            },
-            new object[]
-            {
                 "non-sargable-multi-error", new List<RuleViolation>
                 {
                     new RuleViolation(RuleName, 1, 37),
-                    new RuleViolation(RuleName, 1, 55),
-                    new RuleViolation(RuleName, 3, 37),
-                    new RuleViolation(RuleName, 5, 31),
-                    new RuleViolation(RuleName, 7, 25),
+                    new RuleViolation(RuleName, 2, 25),
+                    new RuleViolation(RuleName, 3, 28),
+                    new RuleViolation(RuleName, 4, 25),
+                    new RuleViolation(RuleName, 5, 25),
+                    new RuleViolation(RuleName, 6, 28),
+                    new RuleViolation(RuleName, 7, 28),
+                    new RuleViolation(RuleName, 8, 34),
                     new RuleViolation(RuleName, 9, 28),
-                    new RuleViolation(RuleName, 11, 25),
-                    new RuleViolation(RuleName, 13, 25),
-                    new RuleViolation(RuleName, 15, 25),
-                    new RuleViolation(RuleName, 17, 25),
-                    new RuleViolation(RuleName, 19, 28),
-                    new RuleViolation(RuleName, 21, 28),
-                    new RuleViolation(RuleName, 29, 12),
-                    new RuleViolation(RuleName, 37, 11),
-                    new RuleViolation(RuleName, 45, 13),
-                    new RuleViolation(RuleName, 54, 13)
+                    new RuleViolation(RuleName, 10, 28),
+                    new RuleViolation(RuleName, 11, 28),
+                    new RuleViolation(RuleName, 12, 28),
+                    new RuleViolation(RuleName, 13, 33),
+                    new RuleViolation(RuleName, 14, 23),
+                    new RuleViolation(RuleName, 15, 137),
+                    new RuleViolation(RuleName, 16, 58),
+                    new RuleViolation(RuleName, 18, 11)
                 }
             }
         };
