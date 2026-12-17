@@ -41,8 +41,20 @@ namespace TSQLLint.Tests.UnitTests.LintingRules
                     new RuleViolation(RuleName, 6,  20),
                     new RuleViolation(RuleName, 7,  22),
                     new RuleViolation(RuleName, 8,  22),
-                    new RuleViolation(RuleName, 9,  22),
-                    new RuleViolation(RuleName, 10, 19)
+                    new RuleViolation(RuleName, 9,  22)
+                }
+            },
+            new object[]
+            {
+                "data-type-length-conversion-and-identity-no-error", new List<RuleViolation>()
+            },
+            new object[]
+            {
+                "data-type-length-decimal-errors", new List<RuleViolation>
+                {
+                    new RuleViolation(RuleName, 1, 23),
+                    new RuleViolation(RuleName, 2, 23),
+                    new RuleViolation(RuleName, 3, 19)
                 }
             }
         };
